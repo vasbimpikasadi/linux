@@ -99,6 +99,7 @@ static int ad5686_spi_probe(struct spi_device *spi)
 
 static const struct spi_device_id ad5686_spi_id[] = {
 	{ "ad5310r",  (kernel_ulong_t)&ad5310r_chip_info },
+	{ "ad5313r",  (kernel_ulong_t)&ad5338r_chip_info },
 	{ "ad5672r",  (kernel_ulong_t)&ad5671r_chip_info },
 	{ "ad5674r",  (kernel_ulong_t)&ad5673r_chip_info },
 	{ "ad5676",   (kernel_ulong_t)&ad5676_chip_info },
@@ -120,6 +121,7 @@ MODULE_DEVICE_TABLE(spi, ad5686_spi_id);
 
 static const struct of_device_id ad5686_of_match[] = {
 	{ .compatible = "adi,ad5310r", .data = &ad5310r_chip_info },
+	{ .compatible = "adi,ad5313r", .data = &ad5338r_chip_info },
 	{ .compatible = "adi,ad5672r", .data = &ad5671r_chip_info },
 	{ .compatible = "adi,ad5674r", .data = &ad5673r_chip_info },
 	{ .compatible = "adi,ad5676",  .data = &ad5676_chip_info },
