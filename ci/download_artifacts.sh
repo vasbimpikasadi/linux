@@ -272,7 +272,7 @@ _get_artifact () {
 export -f _get_artifact
 
 download_artifacts() {
-	local git_sha="${1-e8367b3a3994}"
+	local git_sha="${1-c894bed472b7}"
 	local org_repository="${2-adi/linux}"
 	local no_cache="${3-false}"
 	local cloudsmith_token=${4}
@@ -283,6 +283,7 @@ download_artifacts() {
 
 	git_sha=${git_sha:0:12}
 
+	[[ -z "$cloudsmith_token" ]] && cloudsmith_token="$CLOUDSMITH_API_KEY"
 	[[ -z "$cloudsmith_token" ]] && { log_error "At this time, a CLOUDSMITH_API_KEY is required." ; return 1 ; }
 	[[ -z "$git_sha" ]] && { log_error "No git sha provided." ; return 1 ;}
 	[[ "${#git_sha}" != "12" ]] && { log_error "Git sha is not 12 characters long." ; return 1 ; }
