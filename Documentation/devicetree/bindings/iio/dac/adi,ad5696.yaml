@@ -39,6 +39,11 @@ properties:
     description: |
       The regulator supply for DAC reference voltage.
 
+  ldac-gpios:
+    description:
+      LDAC pin to be used as a hardware trigger to update the DAC channels.
+    maxItems: 1
+
 required:
   - compatible
   - reg
